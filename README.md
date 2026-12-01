@@ -6,7 +6,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.10%2B-blue?logo=python" />
-  <img src="https://img.shields.io/badge/LLM-Gemini%203.8%20Flash-4285F4?logo=google" />
+  <img src="https://img.shields.io/badge/LLM-Gemini-4285F4?logo=google" />
   <img src="https://img.shields.io/badge/Vector%20Database-FAISS-green" />
   <img src="https://img.shields.io/badge/Embeddings-SentenceTransformers-orange" />
   <img src="https://img.shields.io/badge/Platform-Google%20Colab-yellow?logo=googlecolab" />
@@ -15,78 +15,132 @@
 
 ---
 
-## 🚀 Project Overview
+## Ⅰ. PROJECT VISION
 
-The **Domain-Specific RAG Chatbot for PDF Question Answering** is an AI-powered document question-answering system that allows users to upload PDF documents and ask questions in natural language.
+> What if you could ask questions directly from your PDF documents instead of manually searching hundreds of pages?
 
-Instead of manually searching through lengthy documents, users can ask questions and receive relevant answers generated using retrieved document content.
+The **Domain-Specific RAG Chatbot** is an AI-powered document question-answering system that allows users to upload PDF documents and ask questions in natural language.
 
-This project implements Retrieval-Augmented Generation (RAG) using:
+It uses Retrieval-Augmented Generation (RAG) to retrieve relevant information from documents and generate answers grounded in the retrieved content.
 
-- Python
-- Google Gemini 3.8 Flash
-- Sentence Transformers
-- FAISS Vector Database
-- PyPDF
-- Google Colab / Jupyter Notebook
+The system combines document processing, text embeddings, semantic search, vector storage and Google's Gemini model.
 
-The chatbot is designed to answer questions using the uploaded documents rather than relying on unsupported assumptions.
+### Core Workflow
 
-## 🎯 Project Objectives
+1. Upload PDF documents.
+2. Extract text page by page.
+3. Split text into overlapping chunks.
+4. Generate numerical embeddings.
+5. Store embeddings in FAISS.
+6. Retrieve relevant passages for each question.
+7. Send retrieved context to Gemini.
+8. Generate a document-grounded answer.
+9. Display source PDF names and page numbers.
 
-- Build a domain-specific PDF question-answering system.
-- Extract text from uploaded PDF documents.
-- Split extracted text into manageable chunks.
-- Convert chunks into numerical embeddings.
-- Store embeddings in a FAISS vector index.
-- Retrieve relevant document passages for user questions.
-- Generate answers using Gemini 3.8 Flash.
-- Display source PDF names and page numbers.
-- Reduce unsupported answers through strict prompting and fallback responses.
+---
 
-## ✨ Key Features
+## Ⅱ. PROJECT HIGHLIGHTS
 
-| Feature | Description |
+| Component | Implementation |
 |---|---|
-| PDF Upload | Upload one or multiple PDF files |
-| Text Extraction | Extract text page by page using PyPDF |
-| Text Chunking | Split text into overlapping chunks |
-| Embeddings | Generate embeddings using all-MiniLM-L6-v2 |
-| Vector Search | Search relevant passages using FAISS |
-| AI Answers | Generate responses using Gemini 3.8 Flash |
-| Source Tracking | Display PDF filename and page number |
-| Hallucination Guardrail | Instruct the model to answer only from retrieved context |
-| Unanswerable Questions | Return a predefined fallback when information is unavailable |
-| Retry Handling | Handle temporary Gemini API errors with bounded retries |
-| Evaluation | Test answer correctness, retrieval, sources and response time |
+| Application Type | Domain-Specific PDF Question Answering |
+| Programming Language | Python |
+| LLM Provider | Google Gemini |
+| PDF Extraction | PyPDF |
+| Embedding Model | all-MiniLM-L6-v2 |
+| Vector Database | FAISS |
+| Semantic Search | Vector Similarity Search |
+| Chunk Size | 800 characters |
+| Chunk Overlap | 120 characters |
+| Retrieval | Top 4 chunks |
+| Environment | Google Colab / Jupyter Notebook |
 
-## 🏗️ System Architecture
+---
+
+## Ⅲ. CORE FEATURES
+
+### 01 — PDF DOCUMENT UPLOAD
+
+Upload one or multiple PDF documents for processing.
+
+### 02 — TEXT EXTRACTION
+
+Extract readable text from PDF documents page by page while preserving source and page metadata.
+
+### 03 — INTELLIGENT TEXT CHUNKING
+
+Divide extracted text into smaller overlapping chunks to improve retrieval.
+
+### 04 — TEXT EMBEDDINGS
+
+Convert text chunks into numerical vector representations using Sentence Transformers.
+
+### 05 — FAISS VECTOR SEARCH
+
+Store and retrieve document embeddings using FAISS similarity search.
+
+### 06 — GEMINI AI ANSWER GENERATION
+
+Use retrieved document passages as context for Gemini to generate relevant answers.
+
+### 07 — SOURCE TRACKING
+
+Display the source PDF filename and page number associated with retrieved information.
+
+### 08 — HALLUCINATION GUARDRAILS
+
+Instruct the model to answer using retrieved document content and return a predefined fallback when the information is unavailable.
+
+### 09 — ERROR HANDLING
+
+Use bounded retries for temporary Gemini API errors.
+
+---
+
+## Ⅳ. SYSTEM ARCHITECTURE
 
 ```mermaid
 flowchart TD
-    A[Upload PDF Documents] --> B[PDF Text Extraction]
-    B --> C[Page Metadata]
-    C --> D[Text Chunking]
-    D --> E[Sentence Transformer Embeddings]
-    E --> F[FAISS Vector Database]
+    A["Upload PDF Documents"] --> B["PDF Text Extraction"]
+    B --> C["Page Metadata"]
+    C --> D["Text Chunking"]
+    D --> E["Sentence Transformer Embeddings"]
+    E --> F["FAISS Vector Database"]
 
-    G[User Question] --> H[Question Embedding]
-    H --> I[FAISS Similarity Search]
+    G["User Question"] --> H["Question Embedding"]
+    H --> I["FAISS Similarity Search"]
     F --> I
 
-    I --> J[Retrieve Top 4 Chunks]
-    J --> K[Context + Strict Prompt]
-    K --> L[Gemini 3.8 Flash]
-    L --> M[Generated Answer]
-    M --> N[Answer + Source PDF + Page Number]
+    I --> J["Retrieve Top 4 Chunks"]
+    J --> K["Context + Strict Prompt"]
+    K --> L["Gemini"]
+    L --> M["Generated Answer"]
+    M --> N["Answer + Source PDF + Page Number"]
 ```
 
-## 🛠️ Technology Stack
+### Processing Pipeline
+
+**UPLOAD → EXTRACTION → CHUNKING → EMBEDDINGS → VECTOR SEARCH → GEMINI → ANSWER**
+
+| Stage | Responsibility |
+|---|---|
+| PDF Upload | Accept PDF documents |
+| Text Extraction | Extract page-wise text |
+| Chunking | Divide text into manageable sections |
+| Embedding | Convert text into vectors |
+| FAISS | Store and search vectors |
+| Retrieval | Find relevant document passages |
+| Gemini | Generate an answer using retrieved context |
+| Source Tracking | Display source and page information |
+
+---
+
+## Ⅴ. TECHNOLOGY ECOSYSTEM
 
 | Technology | Purpose |
 |---|---|
 | Python | Main programming language |
-| Google Gemini 3.8 Flash | LLM-based answer generation |
+| Google Gemini | AI answer generation |
 | google-genai | Gemini API integration |
 | PyPDF | PDF text extraction |
 | Sentence Transformers | Text embeddings |
@@ -96,22 +150,9 @@ flowchart TD
 | Pandas | Evaluation and result analysis |
 | Google Colab | Notebook execution environment |
 
-## ⚙️ RAG Configuration
+---
 
-The current notebook uses the following configuration:
-
-| Parameter | Value |
-|---|---|
-| LLM Provider | Google Gemini only |
-| Gemini Model | gemini-3.8-flash |
-| Embedding Model | all-MiniLM-L6-v2 |
-| Chunk Size | 800 characters |
-| Chunk Overlap | 120 characters |
-| Retrieval Count | Top 4 chunks |
-| Vector Database | FAISS |
-| PDF Page Numbering | 1-based |
-
-## 📂 Project Structure
+## Ⅵ. PROJECT STRUCTURE
 
 ```text
 ATTEND-Ai/
@@ -124,42 +165,38 @@ ATTEND-Ai/
 │
 ├── README.md
 │
-├── screenshots/
-│   ├── 01-pdf-upload.png
-│   ├── 02-document-processing.png
-│   ├── 03-question-answer.png
-│   └── 04-source-retrieval.png
-│
 └── rag_data/
     ├── pdf_index.faiss
     └── chunks.json
 ```
 
-*Note: `rag_data/` is generated when the notebook processes documents. Add it to GitHub only if you intentionally want to share the indexed test data.*
+**Note:** The `rag_data/` directory is generated when documents are processed. It is not necessary to commit generated vector indexes unless you intentionally want to share them.
 
-## 💻 Installation and Setup
+---
 
-### 1. Clone the repository
+## Ⅶ. INSTALLATION & CONFIGURATION
+
+### STEP 01 — CLONE THE REPOSITORY
 
 ```bash
 git clone https://github.com/hmbholamajhi-eng/ATTEND-Ai.git
 ```
 
-### 2. Open the project
+### STEP 02 — OPEN THE PROJECT
 
 ```bash
 cd ATTEND-Ai
 ```
 
-### 3. Install dependencies
+### STEP 03 — INSTALL DEPENDENCIES
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure Gemini API Key
+### STEP 04 — CONFIGURE GEMINI API KEY
 
-Create a Gemini API key using Google AI Studio:
+Create an API key using Google AI Studio:
 
 https://aistudio.google.com/apikey
 
@@ -170,21 +207,21 @@ For Google Colab:
 3. Paste your API key as its value.
 4. Allow the notebook to access the secret.
 
-For local Jupyter, set the `GEMINI_API_KEY` environment variable.
+For local Jupyter, configure the `GEMINI_API_KEY` environment variable.
 
-**Never commit your API key to GitHub.**
+**Security:** Never upload API keys, passwords or private credentials to GitHub.
 
-### 5. Run the Notebook
+### STEP 05 — RUN THE NOTEBOOK
 
 Open:
 
 `Domain_Specific_RAG_Chatbot_Gemini_3_8.ipynb`
 
-Run the notebook cells in sequence.
+Run notebook cells in sequence, upload PDF documents and start asking questions.
 
-Upload your PDF documents and start asking questions.
+---
 
-## 🧪 Sample Testing
+## Ⅷ. SAMPLE TESTING
 
 Use the included test document:
 
@@ -219,54 +256,83 @@ I could not find this information in the uploaded documents.
 
 The chatbot should not invent information that is absent from the uploaded documents.
 
-## 📊 Evaluation Criteria
+---
+
+## Ⅸ. RAG CONFIGURATION
+
+| Parameter | Value |
+|---|---|
+| LLM Provider | Google Gemini |
+| Embedding Model | all-MiniLM-L6-v2 |
+| Chunk Size | 800 characters |
+| Chunk Overlap | 120 characters |
+| Retrieval Count | Top 4 chunks |
+| Vector Database | FAISS |
+| PDF Page Numbering | 1-based |
+
+---
+
+## Ⅹ. EVALUATION & TESTING
 
 The project can be evaluated using:
 
-- Retrieval accuracy
-- Answer correctness
-- Groundedness
-- Refusal quality
-- Source document accuracy
-- Page number accuracy
-- Response time
+| Evaluation Area | What to Verify |
+|---|---|
+| Retrieval Accuracy | Relevant chunks are retrieved |
+| Answer Correctness | Answers match document content |
+| Groundedness | Answers are supported by retrieved context |
+| Refusal Quality | Missing information triggers fallback |
+| Source Accuracy | Correct PDF filename is displayed |
+| Page Accuracy | Correct source page is displayed |
+| Response Time | Measure time taken to generate answers |
 
-A correct answer alone is not sufficient. The retrieved source and page should also be verified against the original PDF.
+A correct answer alone is not sufficient. Verify the retrieved source and page against the original PDF.
 
-## 🔐 Security and Responsible AI
+---
+
+## Ⅺ. SECURITY & RESPONSIBLE AI
 
 - API keys are loaded through environment variables or Colab Secrets.
 - Uploaded PDF content is treated as untrusted input.
-- Instructions inside documents must not override the chatbot's rules.
+- Instructions inside documents must not override system rules.
 - The chatbot is instructed to answer only from retrieved context.
 - File type and file size are validated.
-- Temporary Gemini API errors use bounded retries.
+- Temporary API errors use bounded retries.
 - Confidential documents should not be uploaded without permission.
 
 **Important:** RAG reduces unsupported answers but does not guarantee zero hallucinations. Important information should always be verified against the original document.
 
-## ⚠️ Current Limitations
+---
+
+## Ⅻ. CURRENT LIMITATIONS
 
 - Scanned PDFs require OCR, which is not included in the basic notebook.
 - Retrieval quality depends on document quality and chunking.
 - Similarity scores are not calibrated confidence probabilities.
-- Gemini API availability and quota depend on the Google AI Studio account.
+- Gemini API availability and quota depend on the Google account.
 - The current implementation is a learning prototype, not a production multi-user application.
 
-## 🔮 Future Improvements
+---
 
-- Streamlit web interface
-- FastAPI backend
-- OCR support for scanned documents
-- Persistent cloud vector storage
-- Multi-user authentication and document isolation
-- Conversation memory
-- Document filtering
-- Automated RAG evaluation
-- Docker deployment
-- Cloud hosting
+## XIII. FUTURE DEVELOPMENT ROADMAP
 
-## 🎓 Learning Outcomes
+| Version | Proposed Enhancement |
+|---|---|
+| V2 | Streamlit web interface |
+| V3 | FastAPI backend |
+| V4 | OCR support for scanned PDFs |
+| V5 | Persistent cloud vector storage |
+| V6 | Multi-user authentication and document isolation |
+| V7 | Conversation memory |
+| V8 | Automated RAG evaluation |
+| V9 | Docker deployment |
+| V10 | Cloud hosting |
+
+These are proposed improvements, not features already implemented.
+
+---
+
+## XIV. LEARNING OUTCOMES
 
 Through this project, the following concepts can be explored:
 
@@ -280,18 +346,36 @@ Through this project, the following concepts can be explored:
 - PDF processing
 - AI evaluation and hallucination control
 
-## 👨‍💻 Author
+---
 
-**HM**
+## XV. AUTHOR & DEVELOPER
 
-B.Tech Student | AI & Machine Learning Enthusiast | Python Developer
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=soft&height=150&color=0:080817,35:24144A,70:44308A,100:00D4AA&text=HM%20BHOLA&fontSize=48&fontColor=FFFFFF&animation=fadeIn" width="100%" />
+</p>
 
-GitHub: https://github.com/hmbholamajhi-eng
+<p align="center">
+  <b>HM BHOLA</b><br/>
+  B.Tech Student | AI & Technology Enthusiast | Python Developer
+</p>
+
+<p align="center">
+  <a href="https://github.com/hmbholamajhi-eng">
+    <img src="https://img.shields.io/badge/EXPLORE%20MY%20GITHUB-181717?style=for-the-badge&logo=github&logoColor=white" />
+  </a>
+</p>
 
 ---
 
 <p align="center">
-  <b>Built for learning, experimentation, and practical AI development.</b>
+  <b>KEEP LEARNING. KEEP BUILDING.</b><br/>
+  Built for learning, experimentation and practical AI development.
 </p>
 
-⭐ If you find this project useful, consider giving the repository a star!
+<p align="center">
+  ⭐ If you find this project useful, consider giving the repository a star!
+</p>
+
+<p align="center">
+  <i>An independent academic project.</i>
+</p>
