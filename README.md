@@ -1,7 +1,12 @@
 
+
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&height=250&color=0:080817,35:24144A,70:44308A,100:00D4AA&text=DOMAIN%20SPECIFIC%20RAG%20CHATBOT&fontSize=38&fontColor=FFFFFF&fontAlignY=38&desc=INTELLIGENT%20PDF%20QUESTION%20ANSWERING%20WITH%20GEMINI%20AI&descAlignY=60&descSize=13&animation=fadeIn" width="100%" />
+<img
+  src="https://capsule-render.vercel.app/api?type=waving&height=250&color=0:080817,35:24144A,70:44308A,100:00D4AA&text=DOMAIN%20SPECIFIC%20RAG%20CHATBOT&fontSize=38&fontColor=FFFFFF&fontAlignY=38&desc=INTELLIGENT%20PDF%20QUESTION%20ANSWERING%20WITH%20GEMINI%20AI&descAlignY=60&descSize=13&animation=fadeIn"
+  width="100%"
+  alt="Domain-Specific RAG Chatbot Banner"
+/>
 
 </div>
 
